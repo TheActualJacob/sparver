@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sparver</title>
+<meta name="claude:search" content="Landing page for Sparver, a camera drone in development. The drone hovers over a mountain lake and makes one turn as the visitor scrolls, while the scene goes from a starry blue night through a red sunrise on the peaks to white daylight. It ends with an email field to reserve one for free. Product launch page, waitlist, pre-launch site.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Sparver is an American camera drone. $1,299. In development.">
+<meta property="og:title" content="Sparver">
+<meta property="og:description" content="An American camera drone.">
+<meta name="theme-color" content="#071238">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230d2465' d='M0 0h32v20H0z'/%3E%3Cpath fill='%23d8343c' d='M0 20h32v3H0z'/%3E%3Cpath fill='%23fff' d='M0 23h32v9H0z'/%3E%3C/svg%3E">
+<link rel="preload" href="HostGrotesk-VF.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Host Grotesk";src:url(HostGrotesk-VF.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{color-scheme:light;--navy:#0b1a45;--pad-l:max(clamp(20px,4.4vw,72px),env(safe-area-inset-left));--pad-r:max(clamp(20px,4.4vw,72px),env(safe-area-inset-right))}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{background:#0a1533;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.45 "Host Grotesk","Helvetica Neue",sans-serif;color:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+
+/* back to front: sky, words, drone. Headlines pass behind the aircraft as they scroll. */
+#still{position:fixed;inset:0;z-index:0;background:url(land/wide_0.webp?v=1798569334) 50% 64%/cover}
+@media(max-aspect-ratio:4/5){#still{background:url(land/tall_0.webp?v=1798569334) 50% 76%/cover}}
+#sky,#air{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;pointer-events:none}
+#sky{z-index:0;height:calc(100vh + 2px);height:calc(100lvh + 2px);opacity:0;transition:opacity .7s}
+main{position:relative;z-index:1}
+#air{z-index:2}
+
+section{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad-r) calc(clamp(28px,5.5vh,60px) + env(safe-area-inset-bottom)) var(--pad-l)}
+section+section{margin-top:85vh}
+h1,h2{font-weight:500;font-size:clamp(46px,8.6vw,148px);line-height:.94;letter-spacing:-.045em;text-wrap:balance}
+
+.mark{position:fixed;z-index:3;top:calc(clamp(16px,2.6vw,34px) + env(safe-area-inset-top));left:var(--pad-l);padding:6px 0;color:#fff;text-decoration:none;font-size:clamp(25px,2vw,30px);font-weight:600;line-height:36px;letter-spacing:-.045em;transition:color .4s}
+.day .mark{color:var(--navy)}
+.go{position:fixed;z-index:3;top:calc(clamp(16px,2.6vw,34px) + env(safe-area-inset-top));right:var(--pad-r);color:#fff;text-decoration:none;font-weight:500;padding:12px 0;transition:opacity .3s}
+.go span{border-bottom:1.5px solid currentColor;padding-bottom:3px}
+.day .go{opacity:0;visibility:hidden}
+
+#reserve{color:var(--navy);align-items:center;text-align:center}
+#reserve h2{font-size:clamp(46px,7vw,112px)}
+#reserve p{margin-top:14px;font-size:clamp(17px,1.5vw,21px)}
+form{display:flex;width:min(100%,460px);margin-top:clamp(22px,3.4vh,36px);border-bottom:2px solid var(--navy)}
+input{flex:1;height:56px;border:0;border-radius:0;background:none;font:inherit;font-size:20px;color:inherit;outline:0}
+input::placeholder{color:#5a6687;opacity:1}
+form:focus-within{border-color:#c0202f}
+button{flex:none;white-space:nowrap;height:56px;padding:0 0 0 20px;border:0;background:none;color:#c0202f;font:inherit;font-size:20px;font-weight:600;cursor:pointer}
+button:hover{color:var(--navy)}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+input:focus-visible{outline:0}
+#reserve output{display:block;min-height:26px;margin-top:12px;font-size:16px}
+#reserve small{max-width:74ch;margin-top:clamp(14px,4vh,48px);font-size:13px;line-height:1.5;color:#4b577a}
+
+@media(max-width:700px){
+  h1,h2{font-size:clamp(46px,14.6vw,92px)}
+  section+section{margin-top:70vh}
+}
+</style>
+</head>
+<body>
+<div id="still" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<a class="mark" href="#top">Sparver</a>
+<a class="go" href="#reserve"><span>Reserve, $1,299</span></a>
+
+<main>
+  <section id="top">
+    <h1>An American<br>camera drone</h1>
+  </section>
+  <section>
+    <h2>Tell it the shot.<br>It flies it.</h2>
+  </section>
+  <section id="reserve">
+    <h2>Reserve yours</h2>
+    <p>$1,299 when it ships. Nothing to pay now.</p>
+    <form id="form" novalidate>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email" required>
+      <button>Reserve for free</button>
+    </form>
+    <output id="said" for="email" role="status"></output>
+    <small>Sparver is named after <i>Falco sparverius</i>, the American kestrel. In development.</small>
+  </section>
+</main>
+
+<canvas id="air" role="img" aria-label="The Sparver, a grey folding camera drone, hovering over a mountain lake and turning once as night becomes day"></canvas>
+
+<script>
+{
+/* Where reservations go: a JSON POST of {email}. PUBLIC is for the live site; while it is empty the form says sign-ups are not open. */
+const PUBLIC = "";
+const ENDPOINT = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "/api/reserve" : PUBLIC;
+
+const FRAMES = 128, STAGES = 7;
+const REV = "?v=1798569334";                                    /* set by render/pack.py, so nobody keeps an old copy of a picture */
+const $ = id => document.getElementById(id);
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const mix = (a, b, k) => a + (b - a) * k;
+const ease = x => (x = clamp(x), x * x * (3 - 2 * x));
+
+/* ---- the lake: seven rendered moments of one sunrise, blended, with moving water and a morning mist */
+const sky = $("sky"), gl = sky.getContext("webgl", {antialias: false, alpha: false});
+const tall = () => innerWidth / innerHeight < .8;
+const view = tall() ? "tall" : "wide", HOR = view === "tall" ? .76 : .64, ASPECT = view === "tall" ? .5 : 1.6;
+const plates = new Array(STAGES).fill(null);
+let draw = null, scenery;                              /* scenery resolves once there is a background; the long tail of drone frames waits for it */
+const sceneryReady = new Promise(r => scenery = r);
+if (!gl) scenery();
+if (gl) {
+  const FRAG = `
+  precision highp float;
+  uniform sampler2D A, B; uniform vec2 R; uniform float F, T, S;
+  float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+  float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+    return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+  float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*noise(p);p=p*2.03+17.;a*=.5;}return s;}
+  void main(){
+    float va=R.x/R.y, H0=${HOR.toFixed(2)}, zoom=1.+.05*T;
+    float H=H0-${view === "tall" ? ".195" : ".0"}*smoothstep(.60,.98,T);   /* on a phone the view tilts down at the end, to lift the peaks clear of the form */
+    vec2 p=vec2(gl_FragCoord.x/R.x,1.-gl_FragCoord.y/R.y);
+    vec2 q=vec2(.5+(p.x-.5)*min(1.,va/${ASPECT.toFixed(2)})/zoom, H0+(p.y-H)*min(1.,${ASPECT.toFixed(2)}/va)/zoom);
+    float d=p.y-H;
+    if(d>.004){                              /* ripples: finer toward the far shore */
+      float x=(p.x-.5)*va, z=1./(d+.02);
+      float n=noise(vec2(x*z*1.6,z*5.+S*.55))-.5, m=noise(vec2(x*z*3.4+9.,z*11.-S*.8))-.5;
+      q+=vec2(n*.7+m*.5,n+m*.8)*(.0012+.011*d);
+    }
+    vec3 a=texture2D(A,q).rgb, b=texture2D(B,q).rgb;
+    vec3 c=pow(mix(pow(a,vec3(2.2)),pow(b,vec3(2.2)),F),vec3(1./2.2));
+    float l=max(c.r,max(c.g,c.b));           /* stars breathe a little */
+    if(d<-.05&&T<.2) c*=1.-smoothstep(.5,.8,l)*(1.-T*5.)*.45*(.5+.5*sin(S*1.3+hash(floor(q*48.))*40.));
+    c*=1.-.34*smoothstep(H,1.,p.y)*(1.-smoothstep(.55,.8,T));
+    float day=smoothstep(.70,.98,T);         /* mist climbs off the water and leaves the peaks standing */
+    float e=fbm(vec2((p.x-.5)*va*2.6+S*.012,p.y*5.-S*.006))-.5;
+    float fog=smoothstep(H-.225,H-.085,p.y+e*.16-(1.-day)*.42)*smoothstep(0.,.35,day);
+    c=mix(c,mix(vec3(.90,.93,.97),vec3(.972,.980,.992),smoothstep(H-.18,H+.04,p.y)),fog*.985);
+    c+=(hash(gl_FragCoord.xy+fract(S)*61.)-.5)*.010;
+    gl_FragColor=vec4(c,1.);
+  }`;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); return s; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}"));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(pr); gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const at = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+  const U = Object.fromEntries(["A", "B", "R", "F", "T", "S"].map(n => [n, gl.getUniformLocation(pr, n)]));
+  gl.uniform1i(U.A, 0); gl.uniform1i(U.B, 1);
+  const have = i => { for (let d = 0; d < STAGES; d++) { if (plates[i - d]) return plates[i - d]; if (plates[i + d]) return plates[i + d]; } };
+  draw = (t, s) => {
+    const u = Math.min(t * (STAGES - 1), STAGES - 1.001), i = Math.floor(u), a = have(i), b = have(i + 1);
+    if (!a) return;
+    gl.viewport(0, 0, sky.width, sky.height);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, a); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, b);
+    gl.uniform2f(U.R, sky.width, sky.height); gl.uniform1f(U.F, u - i); gl.uniform1f(U.T, t); gl.uniform1f(U.S, s % 1000);
+    gl.drawArrays(gl.TRIANGLES, 0, 3); if (!shown) { shown = true; sky.style.opacity = 1; } };
+  let shown = false;
+  const picture = async url => {                         /* a busy device can refuse a large decode: try again, then the slow way */
+    for (let k = 0; k < 3; k++) try { const r = await fetch(url); if (!r.ok) throw Error(r.status); return await createImageBitmap(await r.blob()); }
+      catch { await new Promise(r => setTimeout(r, 300 * 3 ** k)); }
+    const im = new Image(); im.src = url; await im.decode(); return im; };
+  (async () => { for (const i of [0, 3, 6, 1, 2, 4, 5]) try {
+    const im = await picture(`land/${view}_${i}.webp${REV}`);
+    const tx = gl.createTexture(); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tx);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); im.close?.();
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    plates[i] = tx; scenery();
+  } catch (e) { console.error("background", i, e); scenery(); } })();
+}
+
+/* ---- drone: a rendered turn. Body and blades are separate layers, so the blades keep turning when the page is still.
+   Files are fetched once; only the frames around the current one are kept decoded, off the main thread. */
+const air = $("air"), cx = air.getContext("2d");
+const small = Math.min(innerWidth, innerHeight) < 600;
+const layers = [small ? "s" : "l", small ? "ps" : "pl"].map(dir => ({dir, blobs: [], maps: new Map(), busy: new Set()}));
+const order = [0, FRAMES - 1]; for (const step of [16, 8, 4, 2, 1]) for (let i = 0; i < FRAMES; i += step) if (!order.includes(i)) order.push(i);
+{ const jobs = order.flatMap(i => layers.map(l => [l, i])).values();
+  const work = async () => { for (const [l, i] of jobs) try {
+    const r = await fetch(`fly/${l.dir}/${String(i + 1).padStart(3, "0")}.webp${REV}`); if (r.ok) l.blobs[i] = await r.blob(); } catch {} };
+  const first = layers.map(() => jobs.next().value);    /* frame one, body and blades */
+  Promise.all(first.map(async ([l, i]) => { try { l.blobs[i] = await (await fetch(`fly/${l.dir}/${String(i + 1).padStart(3, "0")}.webp${REV}`)).blob(); } catch {} }))
+    .then(() => sceneryReady).then(() => { for (let k = 0; k < 4; k++) work(); }); }
+const KEEP = 5;
+function pick(l, want) {                               /* the closest decoded frame; asks for the ones nearby */
+  for (let d = 0; d <= KEEP; d++) for (const i of d ? [want + d, want - d] : [want])
+    if (l.blobs[i] && !l.maps.has(i) && !l.busy.has(i) && l.busy.size < 3) {
+      l.busy.add(i); createImageBitmap(l.blobs[i]).then(b => l.maps.set(i, b), () => {}).finally(() => l.busy.delete(i)); }
+  let best = -1; for (const i of l.maps.keys()) if (best < 0 || Math.abs(i - want) < Math.abs(best - want)) best = i;
+  for (const [i, b] of l.maps) if (i !== best && Math.abs(i - want) > KEEP + 3) { b.close(); l.maps.delete(i); }
+  if (best >= 0 && Math.abs(best - want) > 8 && !l.blobs[want]) {   /* still downloading: use the closest file we have */
+    let n = -1; l.blobs.forEach((b, i) => { if (b && (n < 0 || Math.abs(i - want) < Math.abs(n - want))) n = i; });
+    if (n >= 0 && !l.maps.has(n) && !l.busy.has(n)) { l.busy.add(n); createImageBitmap(l.blobs[n]).then(b => l.maps.set(n, b), () => {}).finally(() => l.busy.delete(n)); } }
+  return best;
+}
+
+/* ---- size, scroll, loop */
+let W = 0, V = 0, dpr = 1;
+function size() {
+  W = air.clientWidth; V = air.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2.5);
+  air.width = W * dpr; air.height = V * dpr;
+  const q = Math.min(dpr, 3000 / W, 2800 / V); sky.width = W * q; sky.height = V * q;
+}
+addEventListener("resize", size); size();
+
+const target = () => { const p = clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight));
+  return clamp(p - .62 * Math.sin(4 * Math.PI * p) / (4 * Math.PI)); };   /* lingers at the three headlines */
+const heads = document.querySelectorAll("section:not(#reserve) > *");
+let t = target(), last = 0;
+function tick(ms) {
+  const dt = Math.min(.1, (ms - last) / 1000); last = ms;
+  const s = calm.matches ? 0 : ms / 1000, goal = target();
+  t = calm.matches ? goal : Math.abs(goal - t) < .0004 ? goal : mix(t, goal, 1 - Math.exp(-dt * 8));
+  document.body.classList.toggle("day", t > .76);
+  draw?.(t, s);
+  for (const h of heads) h.style.opacity = clamp((h.getBoundingClientRect().top - 70) / 110);   /* gone before it reaches the name */
+
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, V);
+  const want = Math.round(t * (FRAMES - 1)), i = pick(layers[0], want), j = pick(layers[1], i < 0 ? want : i);
+  if (i >= 0) {
+    const up = V > W, w = Math.min(up ? W * 1.32 : W * .86, V * (up ? 1.1 : 1.5)), end = ease((t - .62) / .38);
+    const k = w * mix(1, up ? .86 : .78, end), y = V * mix(up ? .42 : .345, up ? .225 : .235, end) + Math.sin(s * 1.15) * 5 + Math.sin(s * .67 + 1) * 3;
+    const x = W / 2 + Math.sin(s * .5) * 3, body = layers[0].maps.get(i), blades = layers[1].maps.get(j);
+    cx.imageSmoothingQuality = "high";
+    cx.drawImage(body, x - k / 2, y - k / 4, k, k / 2);
+    if (blades && Math.abs(i - j) < 2) { const h = blades.height / 3; cx.drawImage(blades, 0, h * (Math.floor(s * 22) % 3), blades.width, h, x - k / 2, y - k / 4, k, k / 2); }
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+/* ---- reserve */
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = $("email"), say = m => $("said").textContent = m;
+  if (!f.checkValidity()) { say("Check the email address."); f.focus(); return; }
+  if (!ENDPOINT) { say("Reservations open soon. Your email wasn’t saved."); return; }
+  const b = $("form").querySelector("button"); if (b.disabled) return;
+  b.disabled = true; say("Saving…");
+  try {
+    const r = await fetch(ENDPOINT, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({email: f.value.trim()})});
+    if (r.status === 400) { say("Check the email address."); f.focus(); return; }
+    if (!r.ok) throw 0;
+    $("form").reset(); say("You’re on the list.");
+  } catch { say("That didn’t go through. Try again."); }
+  finally { b.disabled = false; }
+});
+}
+</script>
+</body>
+</html>
