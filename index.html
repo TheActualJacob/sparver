@@ -86,8 +86,8 @@ input:focus-visible{outline:0}
 
 <script>
 {
-/* Where reservations go: a JSON POST of {email}. PUBLIC is for the live site; while it is empty the form says sign-ups are not open. */
-const PUBLIC = "";
+/* Where reservations go: a JSON POST of {email}. PUBLIC is for the live site; if it is empty the form says sign-ups are not open. */
+const PUBLIC = "https://formspree.io/f/mjyrlzgy";
 const ENDPOINT = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "/api/reserve" : PUBLIC;
 
 const FRAMES = 128, STAGES = 7;
@@ -241,8 +241,8 @@ $("form").addEventListener("submit", async e => {
   const b = $("form").querySelector("button"); if (b.disabled) return;
   b.disabled = true; say("Saving…");
   try {
-    const r = await fetch(ENDPOINT, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({email: f.value.trim()})});
-    if (r.status === 400) { say("Check the email address."); f.focus(); return; }
+    const r = await fetch(ENDPOINT, {method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"}, body: JSON.stringify({email: f.value.trim()})});
+    if (r.status === 400 || r.status === 422) { say("Check the email address."); f.focus(); return; }
     if (!r.ok) throw 0;
     $("form").reset(); say("You’re on the list.");
   } catch { say("That didn’t go through. Try again."); }
